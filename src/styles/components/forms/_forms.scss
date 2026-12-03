@@ -61,7 +61,8 @@
 		}
 	}
 
-	:where(svg) {
+	// テーマのアイコンだけを対象にし、コアやプラグインがボタン内に出力するSVGのサイズには干渉しない
+	:where(.ys-icon svg) {
 		width: var(--ystd--button--icon--size);
 		height: var(--ystd--button--icon--size);
 		flex-shrink: 0;
