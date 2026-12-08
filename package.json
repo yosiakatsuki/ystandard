@@ -8,7 +8,7 @@
 		"@wordpress/env": "^10.21.0",
 		"@wordpress/prettier-config": "^4.21.0",
 		"@wordpress/scripts": "^36.0.0",
-		"@wp-playground/cli": "3.1.48",
+		"@wp-playground/cli": "3.1.68",
 		"autoprefixer": "^10.4.21",
 		"browserslist": "^4.24.4",
 		"cross-env": "^10.1.0",
