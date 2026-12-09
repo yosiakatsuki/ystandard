@@ -3,7 +3,7 @@
 		var customize = this;
 
 		var selector = '#_customize-input-background_repeat,#_customize-input-background_attachment,#_customize-input-background_size,[name="background-position"]';
-		$( selector ).change( function () {
+		$( selector ).on( 'change', function () {
 			setBackgroundPresetCustom( $ );
 		} );
 		$( '.customize-control-ys-color-control .wp-color-result' ).each( function ( index, element ) {

@@ -52,6 +52,7 @@
 		"build:icons": "node ./src/js/icons/brand.js",
 		"build": "run-s clean build:*",
 		"test:php": "wp-playground-cli php --auto-mount --wp=6.9 --php=8.3 -- /wordpress/wp-content/themes/ystandard/vendor/bin/phpunit -c /wordpress/wp-content/themes/ystandard/phpunit.xml.dist",
+		"test:php:wp72": "wp-playground-cli php --auto-mount --wp=7.2 --php=8.3 -- /wordpress/wp-content/themes/ystandard/vendor/bin/phpunit -c /wordpress/wp-content/themes/ystandard/phpunit.xml.dist",
 		"test:unit:js": "wp-scripts test-unit-js --runInBand",
 		"test": "run-s test:unit:js test:php",
 		"wpenv:test": "wp-env start && wp-env run tests-cli --env-cwd='wp-content/themes/ystandard' vendor/bin/phpunit -c phpunit.xml.dist",

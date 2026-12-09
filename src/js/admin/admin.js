@@ -1,7 +1,7 @@
 function copyClipboardForm( target ) {
 	const text = jQuery( target ).prev();
 	const info = jQuery( target ).next();
-	text.select();
+	text.trigger( 'select' );
 	document.execCommand( 'copy' );
 	if ( info.length ) {
 		info.show().fadeOut( 2000 );

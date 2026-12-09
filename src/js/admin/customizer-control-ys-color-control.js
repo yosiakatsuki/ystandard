@@ -35,7 +35,7 @@ wp.customize.controlConstructor[ 'ys-color-control' ] = wp.customize.Control.ext
 			pickerContainer = control.container.find( '.wp-picker-container' );
 			if ( pickerContainer.hasClass( 'wp-picker-active' ) ) {
 				picker.wpColorPicker( 'close' );
-				control.container.find( '.wp-color-result' ).focus();
+				control.container.find( '.wp-color-result' ).trigger( 'focus' );
 				event.stopPropagation();
 			}
 		} );
