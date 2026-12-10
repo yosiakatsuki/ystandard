@@ -10,6 +10,14 @@ html {
   -ms-text-size-adjust: 100%;
 }
 
+/**
+ * hidden="until-found"の要素は、ページ内検索で見つかったときにブラウザが開くため、normalize.cssのdisplay: noneを打ち消す
+ * 隠している間は、ブラウザの標準スタイル（content-visibility: hidden）で非表示になる
+ */
+[hidden="until-found"] {
+  display: revert;
+}
+
 body {
   background-color: var(--site-bg);
   color: var(--font-color);

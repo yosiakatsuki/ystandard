@@ -7,6 +7,8 @@
  * @license GPL-2.0+
  */
 
+defined( 'ABSPATH' ) || die();
+
 ?>
 	</div>
 	<?php do_action( 'ys_before_site_footer' ); ?>
