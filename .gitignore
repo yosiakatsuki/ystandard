@@ -28,7 +28,6 @@ build/
 /vendor
 /temp
 /upload
-.wp-content/
 .phpunit.result.cache
 .codex/
 .playwright-mcp/
