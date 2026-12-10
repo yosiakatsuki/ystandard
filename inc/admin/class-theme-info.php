@@ -188,7 +188,7 @@ class Theme_Info {
 							$( '.ys-dashboard__system-info-text' ).slideToggle( 300 );
 						} );
 						$( '.ys-dashboard__system-info-copy' ).on( 'click', function () {
-							$( '.ys-dashboard__system-info-text textarea' ).select();
+							$( '.ys-dashboard__system-info-text textarea' ).trigger( 'select' );
 							document.execCommand( 'copy' );
 							alert( 'システム情報をコピーしました' );
 						} );

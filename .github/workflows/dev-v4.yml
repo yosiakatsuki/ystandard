@@ -60,6 +60,11 @@ jobs:
       - name: Composer install
         run: composer install --optimize-autoloader --prefer-dist
 
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
       - name: Cache node modules
         uses: actions/cache@v3
         env:
@@ -101,6 +106,11 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
       - name: Cache node modules
         uses: actions/cache@v3
         env:
@@ -120,8 +130,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Run test
-        run: npm run wpenv:test
+      - name: Run test (WordPress 6.9)
+        run: npm run test:php
+
+      - name: Run test (WordPress 7.2)
+        run: npm run test:php:wp72
 
       - name: Notify Unit Test for Discord
         uses: sarisia/actions-status-discord@v1
@@ -142,7 +155,9 @@ jobs:
         with:
           ref: 'develop-v4'
       - name: Use Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
 
       - name: Cache node modules
         uses: actions/cache@v3

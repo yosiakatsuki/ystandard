@@ -224,7 +224,8 @@ class Blog_Card {
 		}
 
 		if ( ! empty( $this->params['target'] ) ) {
-			$this->params['target'] = ' target="' . $this->params['target'] . '"';
+			// ショートコードの属性はksesを通らないため、属性値として出力する前にエスケープする.
+			$this->params['target'] = ' target="' . esc_attr( $this->params['target'] ) . '"';
 		}
 
 		ob_start();
@@ -266,7 +267,8 @@ class Blog_Card {
 			/**
 			 * 情報取得
 			 */
-			$response = wp_remote_get( $url );
+			// 投稿者が指定したURLへサーバーから接続するため、内部ネットワークへのリダイレクトなどを防ぐ安全な関数を使う.
+			$response = wp_safe_remote_get( $url );
 			if ( is_array( $response ) && 200 === $response['response']['code'] ) {
 				$site_data['title']     = $this->get_site_title( $response['body'] );
 				$site_data['dscr']      = $this->get_site_description( $response['body'] );
@@ -389,8 +391,8 @@ class Blog_Card {
 			if ( wp_http_validate_url( $image ) ) {
 				$html = sprintf(
 					'<img src="%s" alt="%s">',
-					$image,
-					$this->params['title']
+					esc_url( $image ),
+					esc_attr( $this->params['title'] )
 				);
 
 				return apply_filters( 'post_thumbnail_html', $html, 0, 0, '', '' );
@@ -491,10 +493,16 @@ class Blog_Card {
 	private function get_text_link( $url ) {
 		$target = '';
 		if ( ! empty( $this->params['target'] ) ) {
-			$target = ' target="' . $this->params['target'] . '"';
+			// ショートコードの属性はksesを通らないため、属性値として出力する前にエスケープする.
+			$target = ' target="' . esc_attr( $this->params['target'] ) . '"';
 		}
 
-		return "<div class=\"ys-blog-card__text-link\"><a href=\"{$url}\" {$target}>{$url}</a></div>";
+		return sprintf(
+			'<div class="ys-blog-card__text-link"><a href="%1$s"%2$s>%3$s</a></div>',
+			esc_url( $url ),
+			$target,
+			esc_html( $url )
+		);
 	}
 
 	/**

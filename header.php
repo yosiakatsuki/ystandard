@@ -7,6 +7,8 @@
  * @license GPL-2.0+
  */
 
+defined( 'ABSPATH' ) || die();
+
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head <?php ys_the_head_attr(); ?>>

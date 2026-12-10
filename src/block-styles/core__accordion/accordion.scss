@@ -21,6 +21,9 @@
 
 .wp-block-accordion-heading__toggle {
 	&:hover {
+		// テーマのbutton:hoverで付くボタン用のシャドウを打ち消す.
+		box-shadow: none;
+
 		.wp-block-accordion-heading__toggle-title {
 			// 0,3,0 本当か？.
 			text-decoration: none;

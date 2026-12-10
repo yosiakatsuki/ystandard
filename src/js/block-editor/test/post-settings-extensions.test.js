@@ -3,6 +3,15 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { act } from 'react';
 import {
+	afterEach,
+	beforeAll,
+	beforeEach,
+	describe,
+	expect,
+	it,
+	vi,
+} from 'vitest';
+import {
 	actions,
 	addFilter,
 	removeAllFilters,
@@ -17,8 +26,9 @@ import {
 } from '../post-settings-extensions';
 import { PostMetaPanels } from '../post-meta';
 
-jest.mock( '@wordpress/components', () => {
-	const { createElement: createWpElement } = require( '@wordpress/element' );
+vi.mock( '@wordpress/components', async () => {
+	const { createElement: createWpElement } =
+		await import( '@wordpress/element' );
 	const Control = ( { label } ) =>
 		createWpElement( 'div', { className: 'control' }, label );
 
@@ -30,17 +40,18 @@ jest.mock( '@wordpress/components', () => {
 	};
 } );
 
-jest.mock( '@wordpress/core-data', () => ( {
-	useEntityProp: jest.fn(),
+vi.mock( '@wordpress/core-data', () => ( {
+	useEntityProp: vi.fn(),
 } ) );
 
-jest.mock( '@wordpress/data', () => ( {
-	useDispatch: jest.fn(),
-	useSelect: jest.fn(),
+vi.mock( '@wordpress/data', () => ( {
+	useDispatch: vi.fn(),
+	useSelect: vi.fn(),
 } ) );
 
-jest.mock( '@wordpress/editor', () => {
-	const { createElement: createWpElement } = require( '@wordpress/element' );
+vi.mock( '@wordpress/editor', async () => {
+	const { createElement: createWpElement } =
+		await import( '@wordpress/element' );
 
 	return {
 		PluginDocumentSettingPanel: ( { children, name, title } ) =>
@@ -53,12 +64,12 @@ jest.mock( '@wordpress/editor', () => {
 	};
 } );
 
-jest.mock( '@wordpress/i18n', () => ( {
+vi.mock( '@wordpress/i18n', () => ( {
 	__: ( text ) => text,
 } ) );
 
-jest.mock( '@wordpress/plugins', () => ( {
-	registerPlugin: jest.fn(),
+vi.mock( '@wordpress/plugins', () => ( {
+	registerPlugin: vi.fn(),
 } ) );
 
 describe( 'ExternalPostSettingsPanels', () => {
@@ -71,7 +82,7 @@ describe( 'ExternalPostSettingsPanels', () => {
 	let root;
 
 	beforeAll( () => {
-		global.IS_REACT_ACT_ENVIRONMENT = true;
+		globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 	} );
 
 	beforeEach( () => {
@@ -87,7 +98,7 @@ describe( 'ExternalPostSettingsPanels', () => {
 		container.remove();
 		removeAllFilters( SECTIONS_HOOK );
 		removeAllFilters( ITEMS_HOOK );
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 	} );
 
 	const renderPanels = () => {
@@ -154,7 +165,7 @@ describe( 'ExternalPostSettingsPanels', () => {
 	} );
 
 	it( '同じIDでは後の定義を採用し、不正な定義を無視する', () => {
-		const warn = jest.spyOn( console, 'warn' ).mockImplementation();
+		const warn = vi.spyOn( console, 'warn' ).mockImplementation();
 		const OldSetting = () => <div>古い設定</div>;
 		const NewSetting = () => <div>新しい設定</div>;
 
@@ -229,8 +240,8 @@ describe( 'ExternalPostSettingsPanels', () => {
 	} );
 
 	it( '項目の例外を分離して、ほかの項目を表示する', () => {
-		jest.spyOn( console, 'error' ).mockImplementation();
-		jest.spyOn( console, 'warn' ).mockImplementation();
+		vi.spyOn( console, 'error' ).mockImplementation();
+		vi.spyOn( console, 'warn' ).mockImplementation();
 		const BrokenSetting = () => {
 			throw new Error( '描画エラー' );
 		};
@@ -297,7 +308,7 @@ describe( 'PostMetaPanels', () => {
 		container = document.createElement( 'div' );
 		document.body.appendChild( container );
 		root = createRoot( container );
-		useEntityProp.mockReturnValue( [ { ys_noindex: true }, jest.fn() ] );
+		useEntityProp.mockReturnValue( [ { ys_noindex: true }, vi.fn() ] );
 	} );
 
 	afterEach( () => {
@@ -305,7 +316,7 @@ describe( 'PostMetaPanels', () => {
 		container.remove();
 		removeAllFilters( SECTIONS_HOOK );
 		removeAllFilters( ITEMS_HOOK );
-		jest.restoreAllMocks();
+		vi.restoreAllMocks();
 	} );
 
 	const renderPanels = ( props = {} ) => {
@@ -381,7 +392,7 @@ describe( 'PostMetaPanels', () => {
 	} );
 
 	it( '予約済みSEOセクションの再定義を無視する', () => {
-		const warn = jest.spyOn( console, 'warn' ).mockImplementation();
+		const warn = vi.spyOn( console, 'warn' ).mockImplementation();
 		const Setting = () => <div>外部設定</div>;
 
 		addFilter( SECTIONS_HOOK, 'test/override-seo', ( sections ) => [
@@ -435,7 +446,7 @@ describe( 'PostMetaPanels', () => {
 	} );
 
 	it( '外部フィルターの例外で既存パネルを非表示にしない', () => {
-		jest.spyOn( console, 'warn' ).mockImplementation();
+		vi.spyOn( console, 'warn' ).mockImplementation();
 		addFilter( ITEMS_HOOK, 'test/throw-error', () => {
 			throw new Error( 'フィルターエラー' );
 		} );
