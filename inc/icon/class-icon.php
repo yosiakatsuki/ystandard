@@ -82,6 +82,10 @@ class Icon {
 	 * @return string
 	 */
 	public static function get_icon( $name, $class = '' ) {
+		// ショートコードから任意の名前を指定できるため、「../」などでテーマ外のファイルを読み込ませないよう名前の文字種を制限する.
+		if ( ! is_string( $name ) || ! preg_match( '/\A[a-zA-Z0-9_-]+\z/', $name ) ) {
+			return '';
+		}
 		$icon = self::get_icon_cache( $name );
 		if ( false === $icon ) {
 			$path = get_theme_file_path( 'library/feather/' . $name . '.svg' );
@@ -135,8 +139,10 @@ class Icon {
 		if ( empty( $title ) ) {
 			$title = $icon['title'];
 		}
+		// タイトルはショートコードの属性から指定できるため、HTMLとして出力する前にエスケープする.
+		$title = esc_html( $title );
 		$path  = $icon['path'];
-		$class = "icon--{$name}";
+		$class = esc_attr( "icon--{$name}" );
 		$icon  = "<svg class=\"{$class}\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><title>{$title}</title><path d=\"{$path}\"/></svg>";
 
 		return self::wrap_icon_html( $icon, 'sns-icon' );

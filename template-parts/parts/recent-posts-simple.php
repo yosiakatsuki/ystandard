@@ -16,8 +16,8 @@ if ( empty( $recent_posts ) || empty( $posts_query ) ) {
 	return;
 }
 ?>
-<div class="ys-posts is-<?php echo $recent_posts['list_type']; ?>">
-	<ul class="ys-posts__list <?php echo $recent_posts['class']; ?>">
+<div class="ys-posts is-<?php echo esc_attr( $recent_posts['list_type'] ); ?>">
+	<ul class="ys-posts__list <?php echo esc_attr( $recent_posts['class'] ); ?>">
 		<?php while ( $posts_query->have_posts() ) : ?>
 			<?php
 			$posts_query->the_post();

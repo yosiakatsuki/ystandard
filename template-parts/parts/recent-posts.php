@@ -16,8 +16,8 @@ if ( empty( $recent_posts ) || empty( $posts_query ) ) {
 	return;
 }
 ?>
-<div class="ys-posts is-<?php echo $recent_posts['list_type']; ?>">
-	<ul class="ys-posts__list <?php echo $recent_posts['class']; ?>">
+<div class="ys-posts is-<?php echo esc_attr( $recent_posts['list_type'] ); ?>">
+	<ul class="ys-posts__list <?php echo esc_attr( $recent_posts['class'] ); ?>">
 		<?php while ( $posts_query->have_posts() ) : ?>
 			<?php
 			$posts_query->the_post();
@@ -29,7 +29,7 @@ if ( empty( $recent_posts ) || empty( $posts_query ) ) {
 						<div class="ys-posts__thumbnail">
 							<a
 								href="<?php the_permalink(); ?>"
-								class="ratio is-<?php echo $recent_posts['thumbnail_ratio']; ?>"
+								class="ratio is-<?php echo esc_attr( $recent_posts['thumbnail_ratio'] ); ?>"
 								aria-label="<?php echo esc_attr( get_the_title() ); ?>"
 							>
 								<div class="ratio__item">
