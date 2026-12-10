@@ -30,18 +30,10 @@ composer phpcs         # PHPCS 直接実行（WordPress-Core + WordPress-Docs）
 
 ```bash
 npm run test           # Playground CLI上でPHPUnit実行
-npm run wpenv:test     # wp-env上でPHPUnit実行（Docker環境が必要）
 composer test          # PHPUnit直接実行（ローカルWordPressテスト環境が必要）
 ```
 
 テストファイルは `tests/` 配下、`test-` プレフィックス付き PHP ファイル。
-
-### wp-env
-
-```bash
-npm run wpenv:start    # Xdebug 有効で起動
-npm run wpenv:stop     # 停止
-```
 
 ## コーディング規約
 

@@ -27,10 +27,12 @@
 
 @mixin posts_column_cp($i,$gap:var(--ystd-posts-item-gap)) {
   $_gap: calc(var(--ystd-posts-item-gap) * #{math.div( ($i - 1) , $i )});
+  $_width: calc(100% / #{$i} - #{$_gap});
+  // 1カラムは差し引く余白がない。calc(100% - 0)は単位のない0を含み無効になるため、100%を直接指定する
   @if 1 == $i {
-	$_gap: 0;
+	$_width: 100%;
   }
   > * {
-	--ystd-posts-item-width: calc(100% / #{$i} - #{$_gap});
+	--ystd-posts-item-width: #{$_width};
   }
 }
