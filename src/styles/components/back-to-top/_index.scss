@@ -30,7 +30,7 @@
 	line-height: 1;
 	white-space: nowrap;
 
-	&.is-square {
+	.is-square > & {
 		display: flex;
 		justify-content: center;
 		align-items: center;

@@ -180,6 +180,53 @@ class Footer_Test extends WP_UnitTestCase {
 		foreach ( [ 'ys_footer_nav_font_size', 'ys_footer_nav_gap_x', 'ys_footer_nav_gap_y', 'ys_back_to_top_active' ] as $setting_id ) {
 			$this->assertInstanceOf( WP_Customize_Setting::class, $wp_customize->get_setting( $setting_id ) );
 		}
+		// 未保存時の出力判定と同じく、初期値はオフにする.
+		$this->assertSame( 0, $wp_customize->get_setting( 'ys_back_to_top_active' )->default );
+	}
+
+	/**
+	 * 先頭へ戻るボタンは未保存・オフでは出力せず、オンの場合だけ出力することを確認
+	 */
+	public function test_back_to_top_follows_active_setting() {
+		delete_option( 'ys_back_to_top_active' );
+		$this->assertSame( '', $this->render_back_to_top() );
+
+		update_option( 'ys_back_to_top_active', 0 );
+		$this->assertSame( '', $this->render_back_to_top() );
+
+		update_option( 'ys_back_to_top_active', 1 );
+		$this->assertStringContainsString( '<button id="back-to-top"', $this->render_back_to_top() );
+	}
+
+	/**
+	 * 先頭へ戻るボタンの属性が正しく出力され、正方形設定に追従することを確認
+	 */
+	public function test_back_to_top_button_attributes() {
+		update_option( 'ys_back_to_top_active', 1 );
+
+		$output = $this->render_back_to_top();
+		$this->assertStringContainsString( 'class="is-square"', $output );
+		$this->assertStringContainsString( 'aria-label="ページ先頭へ戻る"', $output );
+		$this->assertStringNotContainsString( '&quot;', $output );
+
+		update_option( 'ys_back_to_top_square', 0 );
+		$this->assertStringNotContainsString( 'is-square', $this->render_back_to_top() );
+	}
+
+	/**
+	 * 先頭へ戻るボタンの角丸は、設定した場合だけCSS変数を上書きすることを確認
+	 */
+	public function test_back_to_top_border_radius_css_var() {
+		$footer = ( new ReflectionClass( \ystandard\Footer::class ) )->newInstanceWithoutConstructor();
+
+		delete_option( 'ys_back_to_top_border_radius' );
+		$this->assertSame( [], $footer->add_css_var_back_to_top( [] ) );
+
+		update_option( 'ys_back_to_top_border_radius', 8 );
+		$this->assertSame(
+			[ 'back-to-top--border-radius' => '8px' ],
+			$footer->add_css_var_back_to_top( [] )
+		);
 	}
 
 	/**
@@ -234,6 +281,19 @@ class Footer_Test extends WP_UnitTestCase {
 			]
 		);
 		set_theme_mod( 'nav_menu_locations', [ 'footer' => $menu_id ] );
+	}
+
+	/**
+	 * 先頭へ戻るボタンを描画
+	 *
+	 * @return string
+	 */
+	private function render_back_to_top() {
+		$footer = ( new ReflectionClass( \ystandard\Footer::class ) )->newInstanceWithoutConstructor();
+		ob_start();
+		$footer->back_to_top();
+
+		return ob_get_clean();
 	}
 
 	/**

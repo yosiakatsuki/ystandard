@@ -155,4 +155,60 @@ EOD;
 			\ystandard\Utils\Text::remove_nl_tab_space( $actual )
 		);
 	}
+
+	/**
+	 * 投稿ページではロゴをh1にせず、ページ名だけをh1にすることを確認
+	 */
+	public function test_posts_page_has_single_h1() {
+		$front_id = self::factory()->post->create( [ 'post_type' => 'page' ] );
+		$posts_id = self::factory()->post->create(
+			[
+				'post_type'  => 'page',
+				'post_title' => 'お知らせ',
+			]
+		);
+		self::factory()->post->create();
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $front_id );
+		update_option( 'page_for_posts', $posts_id );
+
+		// 投稿ページ.
+		$this->go_to( get_permalink( $posts_id ) );
+		$this->assertTrue( is_home() );
+		$output = $this->render_logo_and_archive_header();
+		$this->assertSame( 1, substr_count( $output, '<h1' ) );
+		$this->assertStringContainsString( '<div class="site-title">', $output );
+		$this->assertStringContainsString( '<h1 class="archive__page-title page-title">お知らせ</h1>', $output );
+
+		// 固定ページを指定したフロントページ.
+		$this->go_to( home_url( '/' ) );
+		$this->assertTrue( is_front_page() );
+		$this->assertStringContainsString( '<h1 class="site-title">', $this->render_logo_and_archive_header() );
+	}
+
+	/**
+	 * 最新の投稿を表示するトップページでは、ロゴだけをh1にすることを確認
+	 */
+	public function test_latest_posts_front_page_uses_logo_h1() {
+		update_option( 'show_on_front', 'posts' );
+		self::factory()->post->create();
+		$this->go_to( home_url( '/' ) );
+
+		$output = $this->render_logo_and_archive_header();
+		$this->assertSame( 1, substr_count( $output, '<h1' ) );
+		$this->assertStringContainsString( '<h1 class="site-title">', $output );
+	}
+
+	/**
+	 * ヘッダーロゴと一覧ヘッダーを描画
+	 *
+	 * @return string
+	 */
+	private function render_logo_and_archive_header() {
+		ob_start();
+		get_template_part( 'template-parts/header/header-logo' );
+		get_template_part( 'template-parts/archive/header' );
+
+		return ob_get_clean();
+	}
 }
