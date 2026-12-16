@@ -97,13 +97,14 @@ class Footer {
 			return;
 		}
 		$button_class = '';
+		// 正方形設定が有効な場合は、CSSとスクリプトで縦・横サイズをそろえる対象にする.
 		if ( Option::get_option_by_bool( 'ys_back_to_top_square', true ) ) {
 			$button_class = 'is-square';
 		}
-		$button_class = empty( $button_class ) ? '' : "class=\"{$button_class}\"";
 		printf(
-			'<button id="back-to-top" %s type="button"><span class="back-to-top__content">%s</span></button>',
+			'<button id="back-to-top" class="%s" type="button" aria-label="%s"><span class="back-to-top__content">%s</span></button>',
 			esc_attr( $button_class ),
+			esc_attr__( 'ページ先頭へ戻る', 'ystandard' ),
 			do_shortcode( $text )
 		);
 	}
@@ -202,7 +203,7 @@ class Footer {
 				$bg
 			);
 		}
-		$radius = Option::get_option( 'ys_back_to_top_border_radius', 100 );
+		$radius = Option::get_option( 'ys_back_to_top_border_radius', '' );
 		if ( $radius ) {
 			$radius   = Enqueue_Utility::get_css_var(
 				'back-to-top--border-radius',
@@ -293,7 +294,7 @@ class Footer {
 		$customizer->add_checkbox(
 			[
 				'id'      => 'ys_back_to_top_active',
-				'default' => 1,
+				'default' => 0,
 				'label'   => __( 'ページ先頭へ戻るボタンを表示する', 'ystandard' ),
 			]
 		);
