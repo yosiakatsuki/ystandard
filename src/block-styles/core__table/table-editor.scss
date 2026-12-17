@@ -13,6 +13,11 @@
 		}
 	}
 
+	// フロントのベーススタイルに合わせて左揃えにする（列の配置の指定を優先するため詳細度は0）
+	:where(&) :where(th) {
+		text-align: left;
+	}
+
 	&.is-selected {
 		.block-editor-rich-text__editable {
 			border: 1px dashed #f1f1f1;
